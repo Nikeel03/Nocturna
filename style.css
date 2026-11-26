@@ -41,6 +41,12 @@ button, input, select, textarea {
   font: inherit;
 }
 
+/* No accidental zoom: double-tap zoom off everywhere */
+html {
+  touch-action: manipulation;
+}
+
+
 header.top {
   position: sticky;
   top: 0;
@@ -1477,4 +1483,14 @@ button.agenda-chip { cursor: pointer; }
   .month-sticky { top: calc(env(safe-area-inset-top, 0px) + 112px); }
   .agenda { margin: 12px 10px 4px; padding: 12px; }
   .agenda-date { font-size: 18px; }
+}
+
+/* iOS zooms into any field with text under 16px when you tap it.
+   Kept at the end of the file so it wins over the smaller field sizes above. */
+@media (pointer: coarse) {
+  input, select, textarea,
+  .field input, .field select, .field textarea,
+  .quest-inline-form input {
+    font-size: 16px;
+  }
 }
